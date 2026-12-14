@@ -1,0 +1,2 @@
+rootProject.name = "GalaxyTipsHub"
+include(":app")
