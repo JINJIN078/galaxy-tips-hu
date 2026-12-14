@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi" class="perf-ultra">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B6EFF" />
+  <meta name="description" content="Galaxy Tips Hub — Mẹo Samsung từ tầm trung đến cao cấp, hướng dẫn Good Lock, chống hao pin Google/Samsung và trợ lý Gemini AI." />
+  <title>Galaxy Tips Hub • Liquid Glass Samsung Guide</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Liquid Water Droplet Backdrop (auto-hidden in Lite/Weak-Device mode) -->
+  <div class="ambient-ocean" aria-hidden="true">
+    <div class="droplet-orb orb-1"></div>
+    <div class="droplet-orb orb-2"></div>
+    <div class="droplet-orb orb-3"></div>
+  </div>
+
+  <!-- Pooled Touch-Anywhere Liquid Glass Ripple Layer -->
+  <div id="rippleStage" class="ripple-stage" aria-hidden="true"></div>
+
+  <!-- Top Sticky Liquid Glass Bar -->
+  <header class="top-glass-bar">
+    <div class="brand-cluster">
+      <div class="brand-droplet" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="24" height="24">
+          <defs>
+            <linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="55%" stop-color="#BAE6FD" />
+              <stop offset="100%" stop-color="#0B6EFF" />
+            </linearGradient>
+          </defs>
+          <path d="M18 3C24.5 11.2 29 17 29 22.8A11 11 0 1 1 7 22.8C7 17 11.5 11.2 18 3Z" fill="url(#dropGrad)" />
+          <ellipse cx="14" cy="20" rx="2.6" ry="4.4" transform="rotate(-18 14 20)" fill="rgba(255,255,255,0.85)" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Galaxy Tips Hub</div>
+        <div class="brand-sub" id="headerDeviceSummary">One UI • Liquid Glass</div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <label class="sr-only" for="deviceSelect">Chọn dòng máy Samsung</label>
+      <select id="deviceSelect" class="glass-select" title="Chọn thiết bị Samsung của bạn"></select>
+
+      <button id="perfToggleBtn" type="button" class="glass-chip-btn" title="Chuyển chế độ đồ họa cho máy yếu">
+        <span class="perf-dot"></span>
+        <span id="perfToggleLabel">Kính Lỏng</span>
+      </button>
+
+      <button id="headerAccountBtn" type="button" class="glass-chip-btn accent-chip" title="Tài khoản & Liên kết thiết bị">
+        <span id="headerAccountLabel">Đăng nhập</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Viewport -->
+  <main class="app-shell">
+    <!-- Device Compatibility & Quick Status Banner -->
+    <section class="glass-hero" id="deviceBanner">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="badge-pill badge-blue" id="heroTierBadge">Tầm trung → Cao cấp</span>
+          <span class="badge-pill" id="heroGoodLockBadge">Đang kiểm tra Good Lock...</span>
+          <span class="badge-pill badge-soft" id="heroGeminiBadge">Gemini 4 Hydrogen</span>
+        </div>
+        <h1 id="heroTitle">Tối ưu Samsung Galaxy của bạn mượt như giọt nước</h1>
+        <p id="heroSubtitle">
+          Chạm bất kỳ đâu để cảm nhận chuyển động kính lỏng. Chọn hoặc <strong>chạm giữ thanh điều hướng</strong> bên dưới để lướt chuyển tab siêu mượt.
+        </p>
+        <div class="hero-quick-actions">
+          <button type="button" class="btn-primary-glass" data-action-open="good-lock">
+            ⚡ Mở Good Lock ngay
+          </button>
+          <button type="button" class="btn-secondary-glass" data-jump-tab="privacy">
+            🔋 Chặn Google/SS ngốn pin
+          </button>
+          <button type="button" class="btn-secondary-glass" data-jump-tab="ai">
+            ✨ Hỏi Galaxy AI (Gemini)
+          </button>
+        </div>
+      </div>
+      <div class="hero-device-card glass-subpanel" id="heroDeviceSpecs">
+        <div class="spec-row"><span>Thiết bị</span><strong id="specName">—</strong></div>
+        <div class="spec-row"><span>Chip / RAM</span><strong id="specChipRam">—</strong></div>
+        <div class="spec-row"><span>One UI</span><strong id="specOneUi">—</strong></div>
+        <div class="spec-row"><span>Liên kết thiết bị</span><strong id="specIdentityStatus">Chưa liên kết đủ 4</strong></div>
+      </div>
+    </section>
+
+    <!-- TAB 1: MẸO HAY (ALL TIPS) -->
+    <section class="tab-panel active" id="tab-tips" data-tab="tips" aria-label="Mẹo Hay Samsung">
+      <div class="panel-toolbar glass-subpanel">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="tipSearchInput" type="search" class="glass-input" placeholder="Tìm mẹo: Good Lock, Google chẩn đoán, RAM Plus, máy yếu..." autocomplete="off" />
+        </div>
+        <div class="filter-pills" id="categoryFilters" role="tablist">
+          <button type="button" class="filter-pill active" data-cat="all">Tất cả</button>
+          <button type="button" class="filter-pill" data-cat="privacy-battery">Chống hao pin &amp; Telemetry</button>
+          <button type="button" class="filter-pill" data-cat="good-lock">Good Lock</button>
+          <button type="button" class="filter-pill" data-cat="performance">Máy yếu &amp; Mượt UI</button>
+          <button type="button" class="filter-pill" data-cat="security">Bảo mật Knox</button>
+        </div>
+      </div>
+      <div id="tipsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB 2: GOOD LOCK & SUPPORTED DEVICES -->
+    <section class="tab-panel" id="tab-goodlock" data-tab="goodlock" aria-label="Hướng dẫn Good Lock" hidden>
+      <div class="section-head glass-subpanel">
+        <div>
+          <h2>Tutorial Good Lock &amp; Bảng Máy Hỗ Trợ</h2>
+          <p>Bấm <strong>Mở ngay</strong> để mở thẳng Good Lock trên máy. Nếu máy chưa cài hoặc dùng One UI Core, hệ thống tự dẫn sang Galaxy Store, CH Play (Fine Lock) hoặc APK chính chủ.</p>
+        </div>
+        <div class="inline-actions">
+          <button type="button" class="btn-primary-glass" data-action-open="good-lock">Mở Good Lock ngay</button>
+          <button type="button" class="btn-secondary-glass" data-action-open="fine-lock">Mở Fine Lock (Máy yếu/A15)</button>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Các Module Good Lock Quan Trọng Nhất</h3>
+      <div id="goodLockGrid" class="cards-grid"></div>
+
+      <h3 class="sub-heading">Danh Sách Thiết Bị Samsung Hỗ Trợ Good Lock (Tầm Trung → Cao Cấp)</h3>
+      <div class="glass-subpanel table-wrap">
+        <table class="compat-table">
+          <thead>
+            <tr>
+              <th>Dòng máy</th>
+              <th>Phân khúc</th>
+              <th>One UI / RAM</th>
+              <th>Mức hỗ trợ Good Lock</th>
+              <th>Ghi chú &amp; Chế độ khuyên dùng</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="deviceMatrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHỐNG HAO PIN & CHẶN THU THẬP DỮ LIỆU GOOGLE/SS -->
+    <section class="tab-panel" id="tab-privacy" data-tab="privacy" aria-label="Chống hao pin Google & Samsung" hidden>
+      <div class="section-head glass-subpanel privacy-banner">
+        <div>
+          <h2>Chống Hao Pin Khi Google &amp; Samsung Thu Thập Dữ Liệu</h2>
+          <p>Các dịch vụ như <strong>Samsung Customization Service</strong>, <strong>Gửi dữ liệu chẩn đoán</strong>, <strong>Google Play Services Usage &amp; Diagnostics</strong> và <strong>Quét Wi-Fi/Bluetooth nền</strong> là nguyên nhân gây sụt 15–25% pin qua đêm. Hãy làm theo từng ảnh hướng dẫn &amp; bấm <strong>Mở ngay</strong>.</p>
+        </div>
+        <div class="inline-actions">
+          <button type="button" class="btn-primary-glass" data-action-open="samsung-privacy">Mở Quyền riêng tư SS</button>
+          <button type="button" class="btn-secondary-glass" data-action-open="google-privacy">Mở Google &amp; Chẩn đoán</button>
+        </div>
+      </div>
+      <div id="privacyTipsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB 4: GALAXY AI COPILOT (GEMINI API) -->
+    <section class="tab-panel" id="tab-ai" data-tab="ai" aria-label="Trợ lý Galaxy AI Gemini" hidden>
+      <div class="ai-layout">
+        <!-- Left: Streaming Gemini Chat -->
+        <div class="glass-card ai-chat-card">
+          <div class="ai-card-head">
+            <div>
+              <h2>Galaxy AI Copilot <span class="badge-pill badge-blue" id="aiEnginePill">Gemini 4 Hydrogen</span></h2>
+              <p class="muted-small">Hỏi trực tiếp về lỗi hao pin, Good Lock cho máy <strong id="aiCurrentDeviceLabel">Galaxy</strong> — trả lời kèm nút <strong>Mở ngay</strong>.</p>
+            </div>
+            <button type="button" id="aiNewChatBtn" class="glass-chip-btn">Làm mới hội thoại</button>
+          </div>
+
+          <div class="ai-prompt-chips">
+            <button type="button" class="prompt-chip" data-ai-prompt="Làm sao tắt hết Google và Samsung thu thập dữ liệu gây hao pin qua đêm trên máy của tôi?">🔋 Tắt Google/SS ngốn pin</button>
+            <button type="button" class="prompt-chip" data-ai-prompt="Máy tôi có dùng được Good Lock chính chủ không? Nếu thiếu module thì dùng cách nào an toàn?">🧩 Kiểm tra Good Lock</button>
+            <button type="button" class="prompt-chip" data-ai-prompt="Cách tối ưu máy Samsung RAM 4GB-6GB để mượt hơn và không bị văng app?">⚡ Tối ưu máy yếu</button>
+          </div>
+
+          <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+
+          <form id="aiChatForm" class="ai-input-bar">
+            <input id="aiChatInput" type="text" class="glass-input" placeholder="Nhập câu hỏi về Samsung, Good Lock hoặc pin..." autocomplete="off" />
+            <button type="submit" id="aiSendBtn" class="btn-primary-glass">Gửi AI ✨</button>
+          </form>
+        </div>
+
+        <!-- Right: Multimodal Battery/Settings Screenshot Troubleshooter -->
+        <div class="glass-card ai-diag-card">
+          <h2>Chẩn Đoán Ảnh Màn Hình Pin / Cài Đặt</h2>
+          <p class="muted-small">Tải ảnh chụp mục <strong>Pin (Battery Usage)</strong> hoặc mô tả tình trạng nóng/tụt pin — Gemini trả về JSON có cấu trúc kèm các công tắc cần tắt &amp; nút Mở ngay.</p>
+
+          <form id="aiDiagForm" class="stack-form">
+            <label class="field-label" for="diagSymptom">Mô tả triệu chứng</label>
+            <textarea id="diagSymptom" class="glass-input" rows="3" placeholder="Ví dụ: Để qua đêm tụt 15% pin, Google Play Services chạy nền cao, máy A55 hơi ấm..."></textarea>
+
+            <label class="field-label" for="diagImageInput">Ảnh chụp màn hình (tùy chọn — tự nén nhẹ cho máy yếu)</label>
+            <div class="upload-dropzone">
+              <input id="diagImageInput" type="file" accept="image/png,image/jpeg,image/webp" />
+              <div id="diagPreviewWrap" class="diag-preview-wrap" hidden>
+                <img id="diagPreviewImg" alt="Ảnh chụp cài đặt Samsung đã chọn" />
+                <button type="button" id="diagClearImgBtn" class="glass-chip-btn">Xóa ảnh</button>
+              </div>
+            </div>
+
+            <button type="submit" id="diagSubmitBtn" class="btn-primary-glass full-width">Phân tích bằng Gemini Interactions API</button>
+          </form>
+
+          <div id="diagResultBox" class="diag-result-box" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TÀI KHOẢN, OTP & LIÊN KẾT 4 DANH TÍNH TRÊN THIẾT BỊ -->
+    <section class="tab-panel" id="tab-account" data-tab="account" aria-label="Tài khoản và Liên kết thiết bị" hidden>
+      <div class="account-layout">
+        <!-- Left: Auth Flows (Sign Up / Login / Google / Samsung / OTP First Login & Forgot Password) -->
+        <div class="glass-card auth-card">
+          <div class="auth-mode-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-mode="login">Đăng nhập</button>
+            <button type="button" class="auth-tab" data-auth-mode="signup">Đăng ký</button>
+            <button type="button" class="auth-tab" data-auth-mode="otp-login">OTP Lần đầu</button>
+            <button type="button" class="auth-tab" data-auth-mode="forgot">Quên mật khẩu</button>
+          </div>
+
+          <!-- OAuth Quick Buttons -->
+          <div class="oauth-row">
+            <button type="button" id="btnGoogleOAuth" class="oauth-btn google-btn">
+              <span class="oauth-badge">G</span> Tiếp tục với Google
+            </button>
+            <button type="button" id="btnSamsungOAuth" class="oauth-btn samsung-btn">
+              <span class="oauth-badge">S</span> Samsung Account
+            </button>
+          </div>
+
+          <div id="oauthInputDrawer" class="glass-subpanel oauth-drawer" hidden>
+            <div class="drawer-title" id="oauthDrawerTitle">Liên kết tài khoản</div>
+            <p class="muted-small" id="oauthDrawerHint"></p>
+            <div class="inline-form-row">
+              <input id="oauthEmailInput" type="email" class="glass-input" placeholder="name@gmail.com hoặc samsung account..." />
+              <button type="button" id="oauthConfirmBtn" class="btn-primary-glass">Xác nhận</button>
+            </div>
+          </div>
+
+          <div id="authNoticeBanner" class="otp-preview-banner" hidden></div>
+
+          <!-- Form 1: Login -->
+          <form id="formLogin" class="stack-form auth-form">
+            <label class="field-label" for="loginIdentifier">Email, SĐT, Google hoặc Samsung Account</label>
+            <input id="loginIdentifier" type="text" class="glass-input" placeholder="vd: user@gmail.com hoặc 0912345678" required />
+            <label class="field-label" for="loginPassword">Mật khẩu</label>
+            <input id="loginPassword" type="password" class="glass-input" placeholder="Tối thiểu 8 ký tự" required />
+            <button type="submit" class="btn-primary-glass full-width">Đăng nhập bảo mật</button>
+          </form>
+
+          <!-- Form 2: Sign Up (Email + Phone + Password + Optional Google/Samsung) -->
+          <form id="formSignup" class="stack-form auth-form" hidden>
+            <label class="field-label" for="regName">Tên hiển thị</label>
+            <input id="regName" type="text" class="glass-input" placeholder="Ví dụ: Minh Galaxy S24" required />
+            <div class="two-col-inputs">
+              <div>
+                <label class="field-label" for="regEmail">Email</label>
+                <input id="regEmail" type="email" class="glass-input" placeholder="email@domain.com" />
+              </div>
+              <div>
+                <label class="field-label" for="regPhone">Số điện thoại (SĐT)</label>
+                <input id="regPhone" type="tel" class="glass-input" placeholder="09xxxxxxxx" />
+              </div>
+            </div>
+            <label class="field-label" for="regPassword">Mật khẩu (băm PBKDF2-SHA256)</label>
+            <input id="regPassword" type="password" class="glass-input" placeholder="Ít nhất 8 ký tự" minlength="8" required />
+            <div class="two-col-inputs">
+              <div>
+                <label class="field-label" for="regSamsung">Samsung Account (tùy chọn)</label>
+                <input id="regSamsung" type="email" class="glass-input" placeholder="samsung@email.com" />
+              </div>
+              <div>
+                <label class="field-label" for="regGoogle">Google Account (tùy chọn)</label>
+                <input id="regGoogle" type="email" class="glass-input" placeholder="you@gmail.com" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary-glass full-width">Đăng ký &amp; Gửi OTP lần đầu</button>
+          </form>
+
+          <!-- Form 3: OTP First-Time / Passwordless Login -->
+          <form id="formOtpLogin" class="stack-form auth-form" hidden>
+            <div class="two-col-inputs">
+              <div>
+                <label class="field-label" for="otpLoginChannel">Kênh nhận OTP</label>
+                <select id="otpLoginChannel" class="glass-input">
+                  <option value="email">Email</option>
+                  <option value="phone">Số điện thoại (SMS)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="otpLoginTarget">Email hoặc SĐT</label>
+                <input id="otpLoginTarget" type="text" class="glass-input" placeholder="email hoặc 09xxxxxxxx" required />
+              </div>
+            </div>
+            <button type="button" id="sendFirstLoginOtpBtn" class="btn-secondary-glass full-width">Gửi mã OTP 6 số</button>
+
+            <div id="otpLoginVerifyBlock" class="stack-form" hidden>
+              <label class="field-label" for="otpLoginCode">Nhập mã OTP 6 số</label>
+              <input id="otpLoginCode" type="text" inputmode="numeric" maxlength="6" class="glass-input otp-code-input" placeholder="123456" />
+              <button type="submit" class="btn-primary-glass full-width">Xác thực OTP &amp; Đăng nhập</button>
+            </div>
+          </form>
+
+          <!-- Form 4: Forgot Password via OTP -->
+          <form id="formForgotOtp" class="stack-form auth-form" hidden>
+            <div class="two-col-inputs">
+              <div>
+                <label class="field-label" for="forgotChannel">Kênh khôi phục</label>
+                <select id="forgotChannel" class="glass-input">
+                  <option value="email">Email</option>
+                  <option value="phone">Số điện thoại (SMS)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="forgotTarget">Email / SĐT đã đăng ký</label>
+                <input id="forgotTarget" type="text" class="glass-input" placeholder="email hoặc 09xxxxxxxx" required />
+              </div>
+            </div>
+            <button type="button" id="sendForgotOtpBtn" class="btn-secondary-glass full-width">Gửi OTP Quên Mật Khẩu</button>
+
+            <div id="forgotVerifyBlock" class="stack-form" hidden>
+              <label class="field-label" for="forgotOtpCode">Mã OTP xác nhận</label>
+              <input id="forgotOtpCode" type="text" inputmode="numeric" maxlength="6" class="glass-input otp-code-input" placeholder="123456" />
+              <label class="field-label" for="forgotNewPass">Mật khẩu mới</label>
+              <input id="forgotNewPass" type="password" minlength="8" class="glass-input" placeholder="Tối thiểu 8 ký tự" />
+              <button type="submit" class="btn-primary-glass full-width">Đổi mật khẩu ngay</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Unified On-Device Identity Hub (Samsung Account + Google + Email + SĐT linked together on device) -->
+        <div class="glass-card link-hub-card">
+          <div class="ai-card-head">
+            <div>
+              <h2>Liên Kết 4 Tài Khoản Trên Thiết Bị</h2>
+              <p class="muted-small">Đồng bộ <strong>Samsung Account + Google + Email + SĐT</strong> gắn chặt với thiết bị để khôi phục OTP và mở Good Lock liền mạch.</p>
+            </div>
+            <span class="badge-pill badge-blue" id="linkProgressPill">0 / 4 Đã liên kết</span>
+          </div>
+
+          <div id="identityStatusGrid" class="identity-grid"></div>
+
+          <form id="linkIdentitiesForm" class="stack-form">
+            <div class="two-col-inputs">
+              <div>
+                <label class="field-label" for="linkSamsung">Samsung Account</label>
+                <input id="linkSamsung" type="email" class="glass-input" placeholder="samsung@email.com" />
+              </div>
+              <div>
+                <label class="field-label" for="linkGoogle">Google Account</label>
+                <input id="linkGoogle" type="email" class="glass-input" placeholder="you@gmail.com" />
+              </div>
+            </div>
+            <div class="two-col-inputs">
+              <div>
+                <label class="field-label" for="linkEmail">Email chính</label>
+                <input id="linkEmail" type="email" class="glass-input" placeholder="contact@domain.com" />
+              </div>
+              <div>
+                <label class="field-label" for="linkPhone">Số điện thoại (SĐT)</label>
+                <input id="linkPhone" type="tel" class="glass-input" placeholder="09xxxxxxxx" />
+              </div>
+            </div>
+            <div class="device-bind-info glass-subpanel">
+              <span>🔐 Mã định danh thiết bị cục bộ: <code id="deviceFingerprintDisplay">—</code></span>
+              <span id="deviceBindCertLabel" class="muted-small">Chưa ký chứng thực thiết bị</span>
+            </div>
+            <div class="inline-actions">
+              <button type="submit" class="btn-primary-glass">Lưu &amp; Liên kết ngay trên thiết bị</button>
+              <button type="button" id="logoutBtn" class="btn-secondary-glass" hidden>Đăng xuất</button>
+            </div>
+          </form>
+
+          <div class="glass-subpanel" style="margin-top:14px;">
+            <div class="drawer-title">🌐 Kết nối Backend API (Dành cho bản APK Mobile)</div>
+            <p class="muted-small">Các mẹo, Good Lock &amp; nút Mở ngay chạy 100% offline trên APK. Để dùng Gemini AI &amp; OTP online từ điện thoại, nhập địa chỉ server HTTPS hoặc IP LAN (vd: <code>http://192.168.1.15:5188</code>).</p>
+            <div class="inline-form-row">
+              <input id="apiBaseUrlInput" type="url" class="glass-input" placeholder="Để trống nếu dùng cùng domain hoặc nhập http://IP:5188" />
+              <button type="button" id="saveApiBaseBtn" class="btn-secondary-glass">Lưu Server</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Liquid Glass Bottom Tab Bar (Touch-Hold & Slide to switch tabs smoothly!) -->
+  <nav class="glass-nav-dock" aria-label="Điều hướng chính">
+    <div id="liquidNavPill" class="liquid-nav-pill" role="tablist">
+      <div id="navDropletIndicator" class="nav-droplet-indicator" aria-hidden="true"></div>
+      <div id="navGlideTooltip" class="nav-glide-tooltip" aria-hidden="true">Mẹo Hay</div>
+
+      <button type="button" class="nav-item active" data-tab-target="tips" role="tab" aria-selected="true">
+        <span class="nav-ico" aria-hidden="true">💧</span>
+        <span class="nav-lbl">Mẹo Hay</span>
+      </button>
+      <button type="button" class="nav-item" data-tab-target="goodlock" role="tab" aria-selected="false">
+        <span class="nav-ico" aria-hidden="true">🧩</span>
+        <span class="nav-lbl">Good Lock</span>
+      </button>
+      <button type="button" class="nav-item" data-tab-target="privacy" role="tab" aria-selected="false">
+        <span class="nav-ico" aria-hidden="true">🔋</span>
+        <span class="nav-lbl">Chống Hao Pin</span>
+      </button>
+      <button type="button" class="nav-item" data-tab-target="ai" role="tab" aria-selected="false">
+        <span class="nav-ico" aria-hidden="true">✨</span>
+        <span class="nav-lbl">Galaxy AI</span>
+      </button>
+      <button type="button" class="nav-item" data-tab-target="account" role="tab" aria-selected="false">
+        <span class="nav-ico" aria-hidden="true">🛡️</span>
+        <span class="nav-lbl">Tài Khoản</span>
+      </button>
+    </div>
+    <div class="nav-gesture-hint" aria-hidden="true">Mẹo: Chạm giữ &amp; kéo ngang thanh menu để lướt qua lại các tab</div>
+  </nav>
+
+  <!-- Modal: Tip Detail & Step-by-Step Visual Tutorial -->
+  <div id="tipDetailModal" class="glass-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTipTitle">
+    <div class="glass-modal liquid-zoom-panel">
+      <button type="button" class="modal-close-btn" id="closeTipModalBtn" aria-label="Đóng">✕</button>
+      <div id="modalTipBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Real Device Launcher + Galaxy Store / CH Play / APK Fallback -->
+  <div id="actionLauncherModal" class="glass-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="launcherTitle">
+    <div class="glass-modal liquid-zoom-panel launcher-modal">
+      <button type="button" class="modal-close-btn" id="closeLauncherModalBtn" aria-label="Đóng">✕</button>
+      <div id="launcherBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="js/illustrations.js"></script>
+  <script src="js/liquid-physics.js"></script>
+  <script src="js/device-linker.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
